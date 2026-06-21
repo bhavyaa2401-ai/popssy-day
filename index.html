@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Father's Day Popssii ❤️</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#0b1f3a,#154c79,#d4af37);
+overflow:hidden;
+color:white;
+}
+
+.welcome{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+h1{
+font-size:4rem;
+margin-bottom:30px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{color:white;}
+to{color:gold;}
+}
+
+.openBtn{
+padding:18px 40px;
+font-size:22px;
+border:none;
+border-radius:40px;
+background:gold;
+cursor:pointer;
+}
+
+.popup{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:95%;
+max-width:800px;
+background:white;
+color:#0b1f3a;
+border-radius:30px;
+padding:25px;
+text-align:center;
+overflow:auto;
+max-height:90vh;
+}
+
+.slider img{
+width:100%;
+height:350px;
+object-fit:cover;
+border-radius:20px;
+display:none;
+}
+
+.slider img.active{
+display:block;
+}
+
+.message{
+margin-top:20px;
+font-size:20px;
+line-height:1.8;
+}
+
+.memories{
+background:#f2f2f2;
+padding:20px;
+margin-top:20px;
+border-radius:20px;
+}
+
+.musicBtn{
+margin-top:20px;
+padding:15px 25px;
+background:#0b1f3a;
+color:white;
+border:none;
+border-radius:30px;
+cursor:pointer;
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+color:red;
+font-size:25px;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+opacity:1;
+}
+100%{
+transform:translateY(-100px);
+opacity:0;
+}
+}
+
+@media(max-width:768px){
+
+h1{
+font-size:2.5rem;
+}
+
+.slider img{
+height:220px;
+}
+}
+</style>
+</head>
+<body>
+
+<div class="hearts"></div>
+
+<div class="welcome">
+
+<h1>Happy Father's Day ❤️</h1>
+
+<button class="openBtn" onclick="openCard()">
+Open Card
+</button>
+
+</div>
+
+<div class="popup" id="card">
+
+<h2>Happy Father's Day Popssii!!! ❤️</h2>
+
+<div class="slider">
+
+<img src="photo1.jpg" class="active">
+<img src="photo2.jpg">
+<img src="photo3.jpg">
+<img src="photo4.jpg">
+<img src="photo5.jpg">
+<img src="photo6.jpg">
+
+</div>
+
+<div class="message">
+
+Thank you for everything you do.<br><br>
+
+Your love and guidance mean the world to me.<br><br>
+
+<b>Your jawan will always be your shield.</b><br><br>
+
+Happy Father's Day Popssii!!! ❤️
+
+</div>
+
+<div class="memories">
+
+<h2>💌 Favorite Memories</h2>
+
+<br>
+
+❤️ Every smile and every laugh.<br><br>
+
+🚗 Family trips together.<br><br>
+
+🏏 Fun moments and endless memories.<br><br>
+
+🌎 Thank you for always being my hero.
+
+</div>
+
+<h2 style="margin-top:20px;">Love Always ❤️</h2>
+
+<button class="musicBtn" onclick="toggleMusic()">
+🎵 Music ON / OFF
+</button>
+
+</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function openCard(){
+
+document.getElementById("card").style.display="block";
+
+document.getElementById("music").play();
+
+confetti({
+particleCount:250,
+spread:180
+});
+
+}
+
+let slide=0;
+
+const images=document.querySelectorAll(".slider img");
+
+setInterval(()=>{
+
+images[slide].classList.remove("active");
+
+slide=(slide+1)%images.length;
+
+images[slide].classList.add("active");
+
+},3000);
+
+function toggleMusic(){
+
+const music=document.getElementById("music");
+
+if(music.paused){
+music.play();
+}
+else{
+music.pause();
+}
+
+}
+
+setInterval(()=>{
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.className="heart";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+document.querySelector(".hearts").appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},500);
+
+</script>
+
+</body>
+</html>
